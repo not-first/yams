@@ -21,8 +21,9 @@ In your browser, go to [http://_USER_IP_:7878/](http://_USER_IP_:7878/).
 
 - Select "Forms (Login Page)" as the "Authentication Method"
 - Optionally, in "Authentication Required" select "Disabled for Local Addresses" (this means you won't need to login when you're at home - but neither will any other device on your network!)
+- Fill a username and password to use as your new personal account
+- Set 'Allowed Hosts' to the hostname of any URL addresses you will use to access Radarr. For now, since you are using the URL `http://_USER_IP_:7878/` the setting should just be set to this: `localhost, _USER_IP_, radarr`. `localhost` allows sources from the local machine, and `radarr` allows any other containers within YAMS to address it directly through the Docker network.
 
-Fill a username and password to use as your new personal account, then click on save:
 
 {{< image src="/pics/radarr/radarr-1.png" alt="" title="" loading="auto" >}}
 

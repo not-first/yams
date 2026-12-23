@@ -23,28 +23,26 @@ yams check-vpn
 
 You should see output like this:
 ```bash
-Getting your qBittorrent IP...
-<qBittorrent IP>
-Your country in qBittorrent is Brazil
-
 Getting your IP...
-<your local IP>
-Your local IP country is North Korea
+Your IP: XXX.XXX.XXX.XX
+Your local IP country is Jupiter
 
-Your IPs are different. qBittorrent is working as expected! ✅
+Getting your qBittorrent IP...
+Your IP: XXX.XXX.XXX.XX
+qBittorrent country is Venus
+✅ Success: Your IPs are different. qBittorrent is masking your IP!
 ```
 
 If the check fails, you'll see something like:
 ```bash
-Getting your qBittorrent IP...
-<your local IP>
-Your country in qBittorrent is North Korea
-
 Getting your IP...
-<your local IP>
-Your local IP country is North Korea
+Your IP: XXX.XXX.XXX.XX
+Your local IP country is Jupiter
 
-Your IPs are the same! qBittorrent is NOT working! ⚠️
+Getting your qBittorrent IP...
+Your IP: XXX.XXX.XXX.XX
+qBittorrent country is Jupiter
+✅ Success: Your IPs are different. qBittorrent is masking your IP!
 ```
 
 If your VPN check failed, the issue is almost always related to incorrect credentials or environment variables. Remember, you can check Gluetun's logs using Dozzle! **You should always use a VPN when downloading torrents!**
@@ -128,6 +126,8 @@ Finally, scroll to the bottom and click "Save".
 
 {{< image src="/pics/qbittorrent/qbittorrent-7.png" alt="" title="" loading="auto" >}}
 
+**Now, run `yams restart` to restart qBitTorrent with these new settings, just to ensure everything is still working.**
+
 
 ## Final VPN Checks
 
@@ -139,6 +139,7 @@ yams check-vpn
 Great! Everything should be configured and ready to go. How about we get testing, eh?
 
 The first will verify that our VPN is truly hiding your IP (you can never be too sure), and the second will verify we can actually download stuff onto our filesystem.
+
 
 ### IP Leak Verification
 
@@ -164,6 +165,7 @@ The first will verify that our VPN is truly hiding your IP (you can never be too
 If this IP address:
 - Is different to your real IP address
 - Matches the output of `yams check-vpn`
+
 Then you are good to go. You can delete that torrent entry you just added. Gluetun and qBitTorrent are successfully working together to mask your real IP address.
 
 ### Download Verification
