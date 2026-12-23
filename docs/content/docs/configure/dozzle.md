@@ -20,107 +20,82 @@ Dozzle is a simple log viewer for Docker containers. It allows you to view the l
 
 ## Configuring Dozzle
 
-### Quick note: using the default editor
-
-When you need to edit a config file in YAMS, the default terminal editor is usually `nano`. This is the easiest option to use for files like `.env`, `docker-compose.yaml`, and other text-based config files. For example:
-
-```bash
-nano _INSTALL_PATH_/.env
-```
-
-- Use the arrow keys to move around
-- Edit the file directly
-- Press `Ctrl+O`, then `Enter` to save
-- Press `Ctrl+X` to exit
-
-This is the simplest way to make changes when the guide tells you to open a file. Of course, feel free to use any other method if you wish!
-
-### Creating a user
-
-Since Dozzle can perform actions on containers, YAMS creates it with authentication enabled by default. The installer utilises a completely random hash as its default user, meaning it is impossible to sign into the default `yams` account. Its only there to make sure Dozzle doesn't panic about having no user at the very start 😝. But don't worry, we are about to create you one you can actually use!
-
-In order to create this user, we will have to generate a valid user YAML to add into our Dozzle configuration files. Utilise the generator below to build this command for you:
-- `username` is the, well, username of your new user
-- `password` is the password for this new user
-- `name` is the display name that will show in the UI
-
-> [!WARNING]
-> Always be careful about entering your credentials into websites. The code for YAMS is fully open source [here](https://git.rogs.me/rogs/yams) and does not take any action using your entered credentials.
-
-{{< dozzle-user-generator >}}
-
-After you have filled out and copied the generation command for *your* user, copy it and run it on your machine.
-
-You'll get something like this returned in your terminal:
-```yml
-users:
-    admin:
-        email: ""
-        name: Admin
-        password: $2a$11$FYTyP5VcWdhCwaUjMRx2eOoYPrLkck3jK7y5PORcg36qfWfQeoWQ2
-        filter: ""
-        roles: ""
-```
-
-Perfect. Now, lets send this output straight into the Dozzle `users.yml` file. Add this to the **end** of your generated command:
-```
- > _INSTALL_PATH_/config/dozzle/users.yml
-```
-
-and run it again. Now the generated Dozzle user has been placed in the correct location. You can even use `cat _INSTALL_PATH_/config/dozzle/users.yml` to print the file's output just to verify!
-
-Now its time to use the YAMS CLI for the first time: lets restart Dozzle with the new user. Run this command:
-```bash
-yams restart dozzle
-```
-Once its fully started again, you are good to go.
-
----
-
-## Using the interface
-
-### Logging In
-Now the user has been created, we can safely sign in and check Dozzle out!!
+## Set up Process
 
 Open up your Dozzle interface by using this link: [http://_USER_IP_:8777](http://_USER_IP_:8777)
 
-You will see a sign in screen.
+You will see an account creation screen.
 
 {{< image src="/pics/dozzle/dozzle-1.png" alt="Dozzle login screen" title="" loading="auto" >}}
 
-Enter in the username and password you just created your user with. You are in!
+> [!TIP]
+> Click on images throughout the guide to temporarily make them bigger. Click again to make them small again.
 
-### Using Dozzle
-Now, Dozzle is a very simple utility. That's a big part of the reason why it is so great. This is what it looks like:
+Create a new account (don't worry, this is just on your local system) with a username and password, then click 'Create account'. Remember to save your credentials somewhere. You can continue without an account but this will allow anybody on your network to control and access your containers! Not fun.
 
 {{< image src="/pics/dozzle/dozzle-2.png" alt="Main Dozzle interface screenshot" title="" loading="auto" >}}
 
-> [!TIP]
-> Click on images throughout the guide to temporarily make them bigger. Click again to make them small again.
+
+After Dozzle automatically restarts you will be brought to a sign in screen. Enter in your new Dozzle username and password
+
+{{< image src="/pics/dozzle/dozzle-3.png" alt="Main Dozzle interface screenshot" title="" loading="auto" >}}
+
+
+Once you are in it will automatically place you back in the onboarding process. Here, you can configure what you will have access to do within Dozzle. The two options are:
+- **Start, stop and restart**: Allows you to perform these basic container control actions on any running containers. This is very useful, and can be handy to keep switched on!
+- **Shell**: Allows you to run commands within a shell session inside your containers. This *can* be very helpful in some situations but, as warned below, can be a security risk if anyone gets control of your Dozzle interface! It is safer to leave this off, unless you know what you are doing.
+
+{{< image src="/pics/dozzle/dozzle-4.png" alt="Main Dozzle interface screenshot" title="" loading="auto" >}}
+
+Next, Dozzle will advertise its online cloud service. No thanks! Click 'Not now'.
+
+{{< image src="/pics/dozzle/dozzle-5.png" alt="Main Dozzle interface screenshot" title="" loading="auto" >}}
+
+Dozzle has the ability to monitor containers and resource usage across multiple hosts. This can be extremely helpful if you plan to run containers across multiple machines, and want to keep on eye on them from one place. However, YAMS runs all its containers on a singular machine, so we won't be needing this for now. Click 'Not now'.
+
+{{< image src="/pics/dozzle/dozzle-6.png" alt="Main Dozzle interface screenshot" title="" loading="auto" >}}
+
+**This next section is up to you.**
+
+Dozzle allows you to update containers through its interface. It can either only exclusively allow you to do this manually, or conduct automatic updates to select/all your containers on a schedule. It is your decision on what you want to do.
+
+It is important to keep containers up to date to avoid security risks and to take advantage of new features, but if a service publishes a release with a breaking change an automatic update might break a few things in your setup.
+
+Generally:
+- If you want to stay on the safer side, don't allow automatic updates. Conduct updates manually after reviewing release notes for service.
+- If you want to stay on the convenient side, allow automatic updates selectively by enabling the 'Update Automatically' switch and selecting the 'Labelled containers' radio button. Then, at some point in the future, add the `dev.dozzle.update=auto` label into your docker compose for any containers you want to automatically update. Do this for stable services which rarely have breaking changes (e.g Radarr, Sonarr), but keep vital services (e.g Gluetun, Jellyfin) without the label, and you can update these manual.
+
+{{< image src="/pics/dozzle/dozzle-7.png" alt="Main Dozzle interface screenshot" title="" loading="auto" >}}
+
+Done! Now, click 'Restart Dozzle' and we are ready to start learning how it works.
+
+
+### Using Dozzle
+Now, Dozzle is a very simple utility. That's a big part of the reason why it is so great. This is what it looks like (at least of the time of writing 😅):
+
+{{< image src="/pics/dozzle/dozzle-8.png" alt="Dozzle container view screenshot" title="" loading="auto" >}}
+
 
 On the left you will see all the docker containers that are running.
 
 If you don't have any container selected, you will see a nice overview screen! Dozzle will display how much of your server's CPU and RAM is being used in total, and by all of your running applications just below. However, it is more useful to actually use it for its main purpose: viewing logs. Click on the 'radarr' container in the sidebar.
 
-{{< image src="/pics/dozzle/dozzle-3.png" alt="Dozzle container view screenshot" title="" loading="auto" >}}
+{{< image src="/pics/dozzle/dozzle-9.png" alt="Dozzle container view screenshot" title="" loading="auto" >}}
 
 
 And wow, look at that! All of the internal logs from Radarr being handily presented straight to you. You can scroll through them, filter them and even search them! This is the ***first*** place you want to look when anything goes wrong with an application because it is where it logs its activity!
 *Remember, Dozzle is just a viewer for the Docker container logs. If Dozzle is down, you can still view container logs using the standard `docker logs` commands.*
 
-However, Dozzle has one other handy feature. If you are already in the terminal, using the `yams` CLI is pretty darn easy, but Dozzle actually allows you to stop/start/restart these containers right within the interface. Click on the two-dots icon in the very top right and a context menu will show.
+If you click the three dots in the top right, you get all your handy container actions. Here you can Start, Stop, Restart, Update or even inspect a container to see its volumes, networks and more.
 
-{{< image src="/pics/dozzle/dozzle-4.png" alt="" title="" loading="auto" >}}
+> [!TIP]
+> Dozzle only shows running container by default! If you want to see stopped ones too, click the three dots at the top left of the sidebar and select 'Show All Containers'.
 
-
-And there is it! If you ever need to emergency stop or restart a container from your phone, that is how you can do it. *Remember, Dozzle only shows running container by default! If you want to see stopped ones too, click the three dots at the top left of the sidebar and select 'Show All Containers'.*
-
-> [!INFO]
-> Another useful Dozzle feature is selecting 'Shell' from the menu, which connects you to a shell *inside* a Docker container. This is an easier alternative to running `docker exec` commands, and can make setting up/debugging some applications easier.
+And there it is! If you ever need to emergency stop or restart a container from your phone, that is how you can do it.
 
 ---
 
-And that is it! Main point: Dozzle is how you check on your containers.
+Done. Main point: Dozzle is how you check on your containers.
 
 Mostly their logs, but also if they are actually running, and to see their resource usage. Remember this as your progress throughout the guide.
 
