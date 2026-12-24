@@ -2,7 +2,40 @@
 weight: 60
 title: Prowlarr
 ---
+REMEMBER TO ADD INSTRUCTIONS FOR CONNECTING LIDARR TOO
+### Prowlarr config
 
+First, you are going to need your Lidarr API Key.
+
+You can get your Lidarr API Key in Lidarr. Go to [http://{your-ip-address}:8686/settings/general]() to open Lidarr's settings, and you'll find the API Key under the "Security" section.
+
+{{< image src="/pics/lidarr/lidarr-11.png" alt="" title="" loading="auto" >}}
+
+For now, just copy it and keep it in a safe location.
+
+In "Settings", go to "Apps" and click on the ➕ button.
+
+{{< image src="/pics/lidarr/lidarr-9.png" alt="" title="" loading="auto" >}}
+
+On the "Add Application" modal, click on "Lidarr"
+
+{{< image src="/pics/lidarr/lidarr-10.png" alt="" title="" loading="auto" >}}
+
+- In "Prowlarr Server", add `http://prowlarr:9696`
+- In "Lidarr Server", add `http://lidarr:8686`
+- In "ApiKey", add your Lidarr API key.
+
+{{< image src="/pics/lidarr/lidarr-12.png" alt="" title="" loading="auto" >}}
+
+At the bottom, you can click on "Test" and if everything is OK you should see a ✅
+{{< image src="/pics/sonarr/sonarr-10.png" alt="" title="" loading="auto" >}}
+{{< image src="/pics/sonarr/sonarr-11.png" alt="" title="" loading="auto" >}}
+
+To finish, click on "Save". You should see Lidarr added to the "Apps" list!
+
+{{< image src="/pics/lidarr/lidarr-13.png" alt="" title="" loading="auto" >}}
+
+**Remeber to add Music indexers!**. You won't be able to download if you don't add Music indexers in Prowlarr. To add indexers, go to [Prowlarr's Indexer configuration](/docs/configure/prowlarr/#indexers).
 
 ## What is Prowlarr?
 

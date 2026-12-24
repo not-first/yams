@@ -4,11 +4,10 @@ title: SABnzbd
 ---
 
 
-## Note - SABnzbd is optional
-
-SABnzbd is an optional component. If you prefer to use torrents exclusively, you can skip this section and proceed to the [Radarr configuration](/docs/configure/radarr). **To use SABnzbd, you will need a Usenet server and indexers, which are typically paid services.**
-
 ## What is SABnzbd?
+
+> [!INFO]
+> Remember that SABnzbd was optional to enable in the installer. If you didn't enable it and want to use torrents exclusively, *feel free to skip this section and proceed to the [Radarr configuration](/docs/configure/radarr)*. **To use SABnzbd, you will need a Usenet server and indexers, which are typically paid services.**
 
 SABnzbd is a Usenet downloader. Similarly to how qBitTorrent manages downloads from the BitTorrent network, Sabnzbd deals with Usenet files. Pretty easy! 😎
 
@@ -44,7 +43,7 @@ On the 'Folders' page, let's get those paths sorted:
 {{< image src="/pics/sabnzbd/sabnzbd-5.png" alt="" title="" loading="auto" >}}
 
 Now, lets ensure that Radarr and Sonarr will be able to connect to SABnzbd. Go to the 'Special' page in the settings (top right) and scroll to the very bottom.
-There should be a field called `host_whitelist()`. These are the hostnames that SABnzbd allows incoming connections from. Add a comma, then add the word 'gluetun'. Since SABnzbd is running behind the VPN, Radarr and Sonarr must access it through Gluetun, so we wil allow this! Save the changes.
+There should be a field called `host_whitelist()`. These are the hostnames that SABnzbd allows incoming connections from. Add a comma, then add the word `gluetun`. Since SABnzbd is running behind the VPN, Radarr and Sonarr must access it through Gluetun, so we wil allow this! Save the changes.
 
 > The random value that will exist already is simply the ID of the SABnzbd docker container. **Don't touch/change this!**
 
