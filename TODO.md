@@ -7,9 +7,9 @@
       - [ ] Dozzle (rewrite for new version)
       - [x] qBittorrent
       - [x] SABnzbd
-      - [ ] Radarr (update for the new local addresses change)
-      - [ ] Sonarr (update for the new local addresses change)
-      - [ ] Lidarr
+      - [x] Radarr
+      - [x] Sonarr
+      - [x] Lidarr
       - [ ] Chaptarr
       - [ ] Prowlarr
       - [ ] Bazarr (opensubtitles.com)

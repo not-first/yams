@@ -37,7 +37,9 @@ To finish, click on "Save". You should see Lidarr added to the "Apps" list!
 
 **Remeber to add Music indexers!**. You won't be able to download if you don't add Music indexers in Prowlarr. To add indexers, go to [Prowlarr's Indexer configuration](/docs/configure/prowlarr/#indexers).
 
-## What is Prowlarr?
+# What is Prowlarr?
+
+Prowlarr is the application that actually gives Radarr/Sonarr/Lidarr access to sources to find torrents and Usenet files. It stores all of your indexers (read more about them [here](/docs/fundamentals/torrenting-and-vpns/#trackers))
 
 From their [Github repo](https://github.com/Prowlarr/Prowlarr/):
 

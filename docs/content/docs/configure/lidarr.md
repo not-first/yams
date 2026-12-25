@@ -6,7 +6,7 @@ title: Lidarr
 # What is Lidarr?
 
 > [!INFO]
-> Remember that Lidarr was optional to enable in the installer. If you didn't enable it, feel free to *skip this section and process to the [Prowlarr configuration](/docs/configure/prowlarr).*
+> Remember that Lidarr was optional to enable in the installer. If you didn't enable it, feel free to *skip this section and process to the [Chaptarr configuration](/docs/configure/chaptarr).*
 
 Lidarr is an application that controls behind-the-scenes processes related to **music**. It will do many helpful things in our media server:
 - Search for music we have added across our indexers to find available torrents and Usenet files
@@ -81,4 +81,4 @@ All done.
 
 ## Moving forward!
 
-Perfect. Next is Prowlarr. Stay strong.
+Perfect. Next is Chaptarr. Another optional piece of software, this one for managing books! You are going well, stay strong.
